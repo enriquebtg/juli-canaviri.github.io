@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sitio web personal de Canaviri Diaz Juli Mari — Estudiante de Ingeniería de Sistemas. Conoce su historia, logros académicos, nivel de inglés y experiencia laboral." />
+  <meta property="og:title" content="Juli Mari — Ingeniería de Sistemas" />
+  <meta property="og:description"
+    content="Portafolio personal de Canaviri Diaz Juli Mari, estudiante de Ingeniería de Sistemas apasionada por Matemáticas, Inglés y Tecnología." />
+  <meta property="og:type" content="website" />
+  <title>Juli Mari | Ingeniería de Sistemas</title>
+
+  <!-- Favicon emoji -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <style>
+    /* === ENSAYO - PROTAGONISMO TOTAL === */
+    #porque {
+      background: linear-gradient(160deg, #DDDDF9 0%, #F7D9FF 50%, #A6F6D5 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #porque::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ensayo-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .ensayo-hero-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 800;
+      color: var(--color-text-dark);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: var(--spacing-lg);
+      position: relative;
+    }
+
+    .ensayo-hero-title .title-highlight {
+      background: linear-gradient(135deg, #9B8FE8, #E89BDB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .ensayo-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 48px rgba(100, 80, 180, 0.13), 0 0 0 1px rgba(221, 221, 249, 0.5);
+      padding: clamp(32px, 5vw, 64px);
+      position: relative;
+    }
+
+    .ensayo-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 32px;
+      font-size: 8rem;
+      line-height: 1;
+      color: var(--color-accent-purple);
+      opacity: 0.12;
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+
+    .ensayo-text {
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      line-height: 2;
+      color: var(--color-text-body);
+      font-weight: 400;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .ensayo-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: var(--spacing-lg) 0;
+    }
+
+    .ensayo-divider hr {
+      flex: 1;
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-purple), transparent);
+    }
+
+    .ensayo-divider span {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .ensayo-firma {
+      text-align: right;
+      margin-top: var(--spacing-md);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid rgba(155, 143, 232, 0.2);
+    }
+
+    .ensayo-firma .firma-nombre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-text-dark);
+    }
+
+    .ensayo-firma .firma-rol {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* === CERTIFICADO INGLÉS EN SECCIÓN INGLÉS === */
+    .cert-ingles-wrapper {
+      margin-top: var(--spacing-lg);
+    }
+
+    .cert-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-clay);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .cert-card-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--color-accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cert-img-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .cert-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform var(--transition-slow);
+    }
+
+    .cert-img-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    /* === CERTIFICADO COMPU EN LOGROS === */
+    .logro-cert-img {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      box-shadow: var(--shadow-clay);
+      transition: transform var(--transition-slow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logro-cert-img:hover {
+      transform: translateY(-4px);
+    }
+
+    .logro-cert-img .cert-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--color-accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .logro-cert-img img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="container navbar-inner">
+      <a href="#hero" class="navbar-logo" aria-label="Inicio">
+        <span class="logo-dot"></span>
+        Juli<span style="color:var(--color-accent-purple)">Mari</span>
+      </a>
+
+      <ul class="navbar-links" role="list">
+        <li><a href="#historia">Mi Historia</a></li>
+        <li><a href="#logros">Logros</a></li>
+        <li><a href="#ingles">Inglés</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#porque">¿Por qué?</a></li>
+      </ul>
+
+      <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" role="dialog" aria-label="Menú móvil">
+    <a href="#historia">📖 Mi Historia</a>
+    <a href="#logros">🏆 Logros</a>
+    <a href="#ingles">🌍 Inglés</a>
+    <a href="#experiencia">💼 Experiencia</a>
+    <a href="#porque">💡 ¿Por qué?</a>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" aria-label="Portada">
+    <div class="hero-inner">
+      <div class="hero-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+
+        <!-- Contenido -->
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span>✨</span> Bienvenida a mi mundo
+          </div>
+
+          <h1 class="hero-title">
+            Canaviri Diaz<br />
+            <span class="highlight">Juli Mari</span>
+          </h1>
+
+          <p class="hero-subtitle">Estudiante de Ingeniería de Sistemas</p>
+
+          <blockquote class="hero-quote">
+            "Matemáticas, inglés y tecnología no solo son materias para mí,
+            son parte de quién soy."
+          </blockquote>
+
+          <div class="hero-actions">
+            <a href="#historia" class="btn btn-primary btn-lg">📖 Ver mi historia</a>
+            <a href="#logros" class="btn btn-mint btn-lg">🏆 Logros</a>
+            <a href="#ingles" class="btn btn-outline btn-lg">🌍 Inglés</a>
+            <a href="#experiencia" class="btn btn-rose btn-lg">💼 Experiencia</a>
+          </div>
+        </div>
+
+        <!-- Foto de perfil real -->
+        <div class="hero-visual" aria-hidden="false">
+          <div class="hero-bento" style="grid-template-columns:1fr; grid-template-rows:auto;">
+
+            <!-- Card principal con foto de perfil real -->
+            <div class="hero-card-main floating" style="grid-column:1/-1;">
+              <img src="yuliimg/ftperfil.jpeg" alt="Foto de perfil de Canaviri Diaz Juli Mari" width="180" height="180"
+                style="width:180px;height:180px;object-fit:cover;" />
+              <div class="name-display">Canaviri Diaz Juli Mari</div>
+              <div class="role-display">Ingeniería de Sistemas 🎓</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /hero-grid -->
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== MI HISTORIA ==================== -->
+  <section id="historia" aria-labelledby="historia-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">📖 Mi Historia</span>
+        <h2 id="historia-title">Un viaje de vida y aprendizaje</h2>
+        <p>Desde Sucre hasta Argentina y de vuelta, cada etapa me formó en quien soy hoy.</p>
+      </div>
+
+      <div class="timeline" role="list">
+
+        <!-- Item 1 -->
+        <div class="timeline-item reveal" data-delay="0" role="listitem">
+          <div class="timeline-card card card-lavender">
+            <div class="timeline-year">Inicio · Sucre</div>
+            <h3>Nacimiento en Sucre, Bolivia</h3>
+            <p>Nací en la hermosa ciudad blanca de Sucre, Bolivia 🇧🇴, rodeada de historia y cultura andina. Mis
+              primeros años marcaron en mí el amor por el aprendizaje.</p>
+            <div class="timeline-flags"><span class="flag-emoji">🇧🇴</span></div>
+          </div>
+          <div class="timeline-space">
+            <div class="timeline-dot">🌟</div>
+          </div>
+          <div class="timeline-image timeline-img-right">
+            <img src="yuliimg/hist1.jpeg" alt="Nacimiento en Sucre" />
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item reveal" data-delay="100" role="listitem">
+          <div class="timeline-image timeline-img-left">
+            <img src="yuliimg/hist2.jpeg" alt="Mudanza a Argentina" />
+          </div>
+          <div class="timeline-space">
+            <div class="timeline-dot">✈️</div>
+          </div>
+          <div class="timeline-card card card-mint">
+            <div class="timeline-year">Mudanza · Argentina</div>
+            <h3>Una nueva aventura en Argentina</h3>
+            <p>La familia tomó vuelo hacia Argentina 🇦🇷, una experiencia que amplió mi perspectiva del mundo y me
+              expuso a nuevas culturas, formas de aprender y personas.</p>
+            <div class="timeline-flags"><span class="flag-emoji">🇦🇷</span></div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item reveal" data-delay="150" role="listitem">
+          <div class="timeline-card card card-rose">
+            <div class="timeline-year">Regreso · Bolivia</div>
+            <h3>El regreso a casa</h3>
+            <p>Con nuevas experiencias y una mente más amplia, regresé a Bolivia. El retorno fortaleció mi identidad y
+              mi determinación de construir algo grande desde mi tierra natal.</p>
+            <div class="timeline-flags"><span class="flag-emoji">🏠</span><span class="flag-emoji">🇧🇴</span></div>
+          </div>
+          <div class="timeline-space">
+            <div class="timeline-dot">🏠</div>
+          </div>
+          <div class="timeline-image timeline-img-right">
+            <img src="yuliimg/hist3.jpeg" alt="Regreso a Bolivia" />
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item reveal" data-delay="200" role="listitem">
+          <div class="timeline-image timeline-img-left">
+            <img src="yuliimg/hist.4.jpeg" alt="Trayectoria educativa" />
+          </div>
+          <div class="timeline-space">
+            <div class="timeline-dot">📚</div>
+          </div>
+          <div class="timeline-card card card-yellow">
+            <div class="timeline-year">Kínder → Secundaria</div>
+            <h3>Trayectoria educativa completa</h3>
+            <p>Desde kínder hasta secundaria, demostré una pasión constante por las matemáticas, el inglés y la
+              computación. Cada año escolar trajo nuevos desafíos y victorias.</p>
+            <div class="timeline-flags"><span class="flag-emoji">📐</span><span class="flag-emoji">🌍</span><span
+                class="flag-emoji">💻</span></div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="timeline-item reveal" data-delay="250" role="listitem">
+          <div class="timeline-card card card-dark">
+            <div class="timeline-year">Hoy · Universidad</div>
+            <h3>Ingeniería de Sistemas</h3>
+            <p>Hoy persigo mi sueño en la carrera de Ingeniería de Sistemas, donde matemáticas, inglés y tecnología
+              convergen en una sola visión de futuro.</p>
+            <div class="timeline-flags"><span class="flag-emoji">🎓</span><span class="flag-emoji">💡</span></div>
+          </div>
+          <div class="timeline-space">
+            <div class="timeline-dot">🎓</div>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== LOGROS ACADÉMICOS ==================== -->
+  <section id="logros" aria-labelledby="logros-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">🏆 Logros</span>
+        <h2 id="logros-title">Logros Académicos</h2>
+        <p>Años de dedicación convertidos en reconocimientos concretos.</p>
+      </div>
+
+      <div class="logros-bento">
+
+        <!-- INGLÉS - Featured -->
+        <div class="logro-card card-lavender featured reveal" data-delay="0" aria-label="Logros en Inglés">
+          <span class="logro-icon">🌍</span>
+          <h3>Primer lugar en Inglés</h3>
+          <p>Obtuve el primer lugar en concursos escolares de inglés consecutivamente durante <strong>3°, 4°, 5° y 6° de
+              secundaria</strong>. Un logro construido con constancia, práctica y amor por el idioma.</p>
+          <div class="logro-badges" style="margin-top:auto; padding-top: 16px;">
+            <span class="badge badge-gold">🥇 1er Lugar</span>
+            <span class="badge badge-gold">🥇 1er Lugar</span>
+            <span class="badge badge-gold">🥇 1er Lugar</span>
+            <span class="badge badge-gold">🥇 1er Lugar</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--color-text-muted); margin-top:8px;">3°, 4°, 5° y 6° de Secundaria</p>
+        </div>
+
+        <!-- MATEMÁTICAS -->
+        <div class="logro-card card-mint reveal" data-delay="80" aria-label="Logros en Matemáticas">
+          <span class="logro-icon">📐</span>
+          <h3>Olimpiadas de Matemáticas</h3>
+          <p>Participación destacada en olimpiadas, alcanzando el <strong>Top 3 de su nivel</strong>. Las matemáticas no
+            son un obstáculo, son un lenguaje universal.</p>
+          <div class="logro-badges" style="margin-top:16px;">
+            <span class="badge badge-bronze">🥉 Top 3</span>
+            <span class="chip chip-mint">Olimpiadas</span>
+          </div>
+        </div>
+
+        <!-- COMPUTACIÓN -->
+        <div class="logro-card card-rose reveal" data-delay="140" aria-label="Logros en Computación">
+          <span class="logro-icon">💻</span>
+          <h3>Computación Avanzada</h3>
+          <p>Certificado avanzado en computación, demostrando habilidades técnicas superiores a su nivel educativo.</p>
+          <div class="logro-badges" style="margin-top:16px;">
+            <span class="badge" style="background:linear-gradient(135deg,#F7D9FF,#E89BDB);color:#7A1090;">📜
+              Certificado</span>
+          </div>
+        </div>
+
+        <!-- RESUMEN STATS -->
+        <div class="logro-card reveal" data-delay="200" style="background:linear-gradient(135deg,#2D2D4E,#3D3D6E)"
+          aria-label="Resumen de logros">
+          <div style="color:rgba(255,255,255,0.9)">
+            <span class="logro-icon">⭐</span>
+            <h3 style="color:#fff">Excelencia constante</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+              <div style="text-align:center;background:rgba(255,255,255,0.1);border-radius:16px;padding:16px;">
+                <div style="font-size:2rem;font-weight:800;color:#FFE082;"><span class="counter" data-value="4">0</span>
+                </div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:4px;">Primeros Puestos</div>
+              </div>
+              <div style="text-align:center;background:rgba(255,255,255,0.1);border-radius:16px;padding:16px;">
+                <div style="font-size:2rem;font-weight:800;color:#A6F6D5;"><span class="counter" data-value="3">0</span>
+                </div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:4px;">Áreas de Excelencia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CERTIFICADO COMPUTACIÓN - imagen real -->
+        <div class="logro-cert-img reveal" data-delay="260" aria-label="Certificado de Computación">
+          <div class="cert-label">📜 Certificado oficial · Computación Avanzada</div>
+          <div class="cert-img-frame">
+            <img src="yuliimg/cert.compu.jpeg" alt="Certificado de Computación Avanzada de Canaviri Diaz Juli Mari" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NIVEL DE INGLÉS ==================== -->
+  <section id="ingles" aria-labelledby="ingles-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">🌍 Inglés</span>
+        <h2 id="ingles-title">Nivel de Inglés</h2>
+        <p>Un idioma que se convirtió en pasión y herramienta de éxito.</p>
+      </div>
+
+      <div class="ingles-grid">
+
+        <!-- Nivel y barras -->
+        <div class="ingles-level-card reveal" data-delay="0">
+          <div class="level-display">
+            <div class="level-badge">B1 – B2</div>
+            <div class="level-name">Intermedio · Intermedio Alto</div>
+          </div>
+
+          <hr class="divider" style="margin: 20px auto;" />
+
+          <div class="skills-list">
+            <div class="skill-row">
+              <div class="skill-header">
+                <span class="skill-name">🗣️ Speaking</span>
+                <span class="skill-pct">80%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" data-width="80%" style="background: linear-gradient(90deg,#9B8FE8,#7C6FCC);">
+                </div>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-header">
+                <span class="skill-name">👂 Listening</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" data-width="85%" style="background: linear-gradient(90deg,#52D9A0,#1aae72);">
+                </div>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-header">
+                <span class="skill-name">📖 Reading</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" data-width="88%" style="background: linear-gradient(90deg,#E89BDB,#C050B0);">
+                </div>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-header">
+                <span class="skill-name">✍️ Writing</span>
+                <span class="skill-pct">78%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" data-width="78%" style="background: linear-gradient(90deg,#FFB347,#FF8C00);">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificado de inglés integrado bajo las barras -->
+          <div class="cert-ingles-wrapper">
+            <div class="cert-card">
+              <div class="cert-card-label">🏅 Certificado · Nivel de Inglés</div>
+              <div class="cert-img-frame">
+                <img src="yuliimg/cert.ingles.jpeg" alt="Certificado de Inglés de Canaviri Diaz Juli Mari" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features cards -->
+        <div class="ingles-features">
+          <div class="ingles-feat-card reveal" data-delay="80">
+            <div class="feat-icon">🏅</div>
+            <div class="feat-content">
+              <h4>Campeona Escolar Repetida</h4>
+              <p>Primer lugar en concursos escolares de inglés durante 4 años consecutivos (3° a 6° de secundaria),
+                demostrando consistencia y dominio del idioma.</p>
+            </div>
+          </div>
+          <div class="ingles-feat-card reveal" data-delay="140">
+            <div class="feat-icon">🎯</div>
+            <div class="feat-content">
+              <h4>Comprensión Avanzada</h4>
+              <p>Capacidad para comprender textos académicos y técnicos en inglés, fundamental para el estudio de
+                Ingeniería de Sistemas y acceso a recursos internacionales.</p>
+            </div>
+          </div>
+          <div class="ingles-feat-card reveal" data-delay="200">
+            <div class="feat-icon">🌐</div>
+            <div class="feat-content">
+              <h4>Inglés Técnico</h4>
+              <p>Vocabulario especializado en tecnología e informática. El inglés no es solo un idioma, es la puerta a
+                la documentación técnica y comunidades globales de desarrollo.</p>
+            </div>
+          </div>
+          <div class="ingles-feat-card reveal" data-delay="260">
+            <div class="feat-icon">📈</div>
+            <div class="feat-content">
+              <h4>En Mejora Continua</h4>
+              <p>Comprometida con alcanzar el nivel C1 y más allá. El aprendizaje del inglés es un proceso continuo que
+                acompaña toda la trayectoria profesional.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCIA LABORAL ==================== -->
+  <section id="experiencia" aria-labelledby="experiencia-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">💼 Experiencia</span>
+        <h2 id="experiencia-title">Experiencia Laboral</h2>
+        <p>Responsabilidad, compromiso y aprendizaje en cada etapa.</p>
+      </div>
+
+      <div class="exp-timeline">
+
+        <!-- Experiencia 1 -->
+        <div class="exp-item reveal" data-delay="0">
+          <div class="exp-dot">🛒</div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div class="exp-title">Asistente en Supermercado</div>
+              <span class="exp-period">Desde los 15 años</span>
+            </div>
+            <div class="exp-company">Comercio Minorista</div>
+            <p class="exp-desc">Reposición de mercadería y atención al cliente. Desarrollé habilidades de organización,
+              trabajo bajo presión y comunicación efectiva con el público desde muy joven.</p>
+            <div class="exp-skills">
+              <span class="chip chip-mint">Atención al cliente</span>
+              <span class="chip">Organización</span>
+              <span class="chip chip-rose">Trabajo en equipo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experiencia 2 -->
+        <div class="exp-item reveal" data-delay="100">
+          <div class="exp-dot">🏠</div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div class="exp-title">Servicio Doméstico</div>
+              <span class="exp-period">Experiencia laboral</span>
+            </div>
+            <div class="exp-company">Hogar</div>
+            <p class="exp-desc">Gestión completa de labores del hogar. Esta experiencia me enseñó responsabilidad,
+              autonomía y la importancia de mantener un ambiente ordenado y funcional.</p>
+            <div class="exp-skills">
+              <span class="chip">Responsabilidad</span>
+              <span class="chip chip-mint">Autonomía</span>
+              <span class="chip">Gestión del tiempo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experiencia 3 - Actual -->
+        <div class="exp-item reveal" data-delay="200">
+          <div class="exp-dot">✝️</div>
+          <div class="exp-card" style="border: 2px solid rgba(155,143,232,0.3);">
+            <div class="exp-header">
+              <div class="exp-title">Catequista</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="exp-period">Actual</span>
+                <span class="badge"
+                  style="background:linear-gradient(135deg,#A6F6D5,#52D9A0);color:#1D6A45;font-size:0.7rem;">✓
+                  Activo</span>
+              </div>
+            </div>
+            <div class="exp-company">Catequesis Parroquial</div>
+            <p class="exp-desc">Enseñanza de valores, fe y formación integral a niños y jóvenes. Esta vocación me ha
+              desarrollado habilidades pedagógicas, liderazgo y comunicación que son directamente aplicables a la
+              docencia y al trabajo con personas.</p>
+            <div class="exp-skills">
+              <span class="chip">Pedagogía</span>
+              <span class="chip chip-mint">Liderazgo</span>
+              <span class="chip chip-rose">Comunicación</span>
+              <span class="chip">Vocación de servicio</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ¿POR QUÉ INGENIERÍA? — ENSAYO CON MÁXIMO PROTAGONISMO ==================== -->
+  <section id="porque" aria-labelledby="porque-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">💡 Mi Motivación</span>
+        <p style="color:var(--color-text-muted);font-size:1rem;margin-top:8px;">Escrito por Canaviri Diaz Juli Mari</p>
+      </div>
+
+      <div class="ensayo-wrapper">
+
+        <!-- Título grande del ensayo -->
+        <h2 class="ensayo-hero-title reveal" data-delay="0" id="porque-title">
+          ¿Por qué decidí estudiar<br /><span class="title-highlight">Ingeniería de Sistemas?</span>
+        </h2>
+
+        <!-- Diagrama Venn compacto centrado -->
+        <div style="text-align:center;margin-bottom:var(--spacing-lg);" class="reveal" data-delay="60"
+          aria-label="Diagrama: Matemáticas + Inglés + Tecnología = Ingeniería de Sistemas">
+          <div style="display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <span class="chip"
+              style="font-size:1rem;padding:10px 22px;background:rgba(221,221,249,0.8);color:#5240A0;border-color:#9B8FE8;">∑
+              Matemáticas</span>
+            <span style="font-size:1.4rem;line-height:2.5;">+</span>
+            <span class="chip chip-mint" style="font-size:1rem;padding:10px 22px;">Aa Inglés</span>
+            <span style="font-size:1.4rem;line-height:2.5;">+</span>
+            <span class="chip chip-rose" style="font-size:1rem;padding:10px 22px;">&lt;/&gt; Tecnología</span>
+            <span style="font-size:1.4rem;line-height:2.5;">=</span>
+            <span class="chip"
+              style="font-size:1rem;padding:10px 22px;background:linear-gradient(135deg,#9B8FE8,#7C6FCC);color:#fff;border-color:transparent;">🎓
+              Ingeniería de Sistemas</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta del ensayo -->
+        <div class="ensayo-card reveal" data-delay="120">
+          <p class="ensayo-text">
+            Mi decisión se basa en mis experiencias durante la secundaria, en ese periodo de estudio, siempre me esforcé
+            al máximo en todas las materias.Sin embargo, destacaba especialmente en dos áreas clave, estas eran las
+            matemáticas y el inglés, ambas materias me llamaron poderosamente la atención desde el principio, sentía una
+            verdadera pasión por resolver problemas matemáticos complejos y también disfrutaba profundamente aprendiendo
+            y practicando el idioma inglés.Por eso, comencé a buscar una carrera que las integrara, quería encontrar una
+            opción donde estas dos materias fueran fundamentales. Además, buscaba una carrera que me brindara beneficios
+            para el futuro quería asegurarme de que mi formación fuera útil y relevante empecé a investigar diferentes
+            carreras universitarias. Analicé varias opciones que involucraban matemáticas o inglés pero buscaba una que
+            combinara ambas de manera significativa, también tuve en cuenta mis conocimientos previos en
+            computación.Había cursado cursos y obtenido certificados en esta área, todo esto ayudó a definir qué camino
+            profesional seguir cuando encontré la Ingeniería de Sistemas, me llamó mucho la atención vi que integraba
+            matemáticas, inglés y computación de forma natural.Además, se ajustaba perfectamente a mi forma de ser y
+            pensar, coincidía con mi personalidad y mis intereses. Vi que en esta carrera podría aplicar todo lo que
+            había aprendido, también vi grandes oportunidades de desarrollo profesional. Sabía que sería un camino
+            desafiante pero muy gratificante, por todas estas razones, tomé la decisión de estudiar Ingeniería de
+            Sistemas.
+          </p>
+
+          <div class="ensayo-divider">
+            <hr />
+            <span>✨</span>
+            <hr />
+          </div>
+
+          <div class="ensayo-firma">
+            <div class="firma-nombre">Canaviri Diaz Juli Mari</div>
+            <div class="firma-rol">Estudiante de Ingeniería de Sistemas · Sucre, Bolivia 🇧🇴</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span>Diseñado con ❤️ · Canaviri Diaz Juli Mari · 2026</span>
+      <span>Sucre, Bolivia 🇧🇴</span>
+      <span>
+        <a href="#hero">↑ Volver arriba</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

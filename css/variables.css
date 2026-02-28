@@ -1,0 +1,63 @@
+:root {
+  /* === COLORES PRINCIPALES === */
+  --color-lavender: #DDDDF9;
+  --color-mint: #A6F6D5;
+  --color-rose: #F7D9FF;
+  --color-warm-white: #FFFBF5;
+  --color-light-gray: #F5F5F7;
+  --color-text-dark: #2D2D4E;
+  --color-text-body: #444466;
+  --color-text-muted: #8585A8;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  --color-shadow-md: rgba(0, 0, 0, 0.12);
+  --color-shadow-lg: rgba(100, 80, 180, 0.15);
+
+  /* Accent colors */
+  --color-accent-purple: #9B8FE8;
+  --color-accent-green: #52D9A0;
+  --color-accent-pink: #E89BDB;
+  --color-accent-yellow: #FFE082;
+  --color-accent-blue: #90CAF9;
+  --color-accent-orange: #FFAB76;
+
+  /* === TIPOGRAFÍA === */
+  --font-primary: 'Poppins', 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Monaco', monospace;
+
+  --font-size-h1: clamp(2rem, 5vw, 3rem);
+  --font-size-h2: clamp(1.6rem, 4vw, 2.25rem);
+  --font-size-h3: clamp(1.2rem, 3vw, 1.75rem);
+  --font-size-body: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  /* === BORDES Y ESPACIADO === */
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-xl: 40px;
+  --radius-pill: 100px;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+
+  /* === SOMBRAS (CLAYMORPHISM) === */
+  --shadow-sm: 0 2px 8px var(--color-shadow);
+  --shadow-md: 0 4px 16px var(--color-shadow-md);
+  --shadow-lg: 0 8px 32px var(--color-shadow-lg);
+  --shadow-clay: 0 6px 0 rgba(0,0,0,0.08), 0 12px 32px rgba(80,60,160,0.10);
+  --shadow-inset: inset 0 2px 8px rgba(255,255,255,0.6), inset 0 -2px 8px rgba(0,0,0,0.05);
+
+  /* === TRANSICIONES === */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === GRID === */
+  --grid-gap: 20px;
+  --max-width: 1320px;
+}
